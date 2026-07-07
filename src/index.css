@@ -1,0 +1,181 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Poppins:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", "Poppins", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Poppins", sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+  
+  --color-primary: #2563eb;
+  --color-secondary: #0f172a;
+  --color-accent: #38bdf8;
+  --color-background-dark: #020617;
+  --color-card-dark: rgba(15, 23, 42, 0.4);
+  --color-neon-blue: #2563eb;
+  --color-neon-cyan: #38bdf8;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    background-color: #020617;
+    color: #ffffff;
+    font-family: var(--font-sans);
+  }
+
+  /* Custom scrollbars */
+  ::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+  ::-webkit-scrollbar-track {
+    background: #020617;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: linear-gradient(180deg, #2563eb, #38bdf8);
+    border-radius: 9999px;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: #38bdf8;
+  }
+}
+
+/* Custom Utilities */
+.glass-panel {
+  background: rgba(15, 23, 42, 0.55);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.glass-panel-hover {
+  transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.glass-panel-hover:hover {
+  background: rgba(37, 99, 235, 0.08);
+  border-color: rgba(56, 189, 248, 0.4);
+  box-shadow: 0 0 25px rgba(56, 189, 248, 0.15);
+  transform: translateY(-4px);
+}
+
+/* Custom neon glow indicators */
+.neon-glow-blue {
+  box-shadow: 0 0 15px rgba(37, 99, 235, 0.35);
+}
+
+.neon-glow-cyan {
+  box-shadow: 0 0 15px rgba(56, 189, 248, 0.35);
+}
+
+/* Background animated particle styling */
+.space-bg-grid {
+  background-size: 40px 40px;
+  background-image: 
+    linear-gradient(to right, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+}
+
+/* Floating animation keys */
+@keyframes float {
+  0% { transform: translateY(0px); }
+  50% { transform: translateY(-10px); }
+  100% { transform: translateY(0px); }
+}
+
+.animate-float {
+  animation: float 4s ease-in-out infinite;
+}
+
+@keyframes float-delayed {
+  0% { transform: translateY(0px) scale(0.95); }
+  50% { transform: translateY(-15px) scale(1); }
+  100% { transform: translateY(0px) scale(0.95); }
+}
+
+.animate-float-delayed {
+  animation: float-delayed 6s ease-in-out infinite;
+}
+
+/* Pulsing background glow lights */
+@keyframes pulse-slow {
+  0%, 100% { opacity: 0.2; transform: scale(1); }
+  50% { opacity: 0.4; transform: scale(1.15); }
+}
+
+.animate-pulse-slow {
+  animation: pulse-slow 10s ease-in-out infinite;
+}
+
+/* Typing cursor animation */
+@keyframes blink {
+  50% { border-color: transparent; }
+}
+
+.typing-cursor {
+  border-right: 3px solid #38bdf8;
+  animation: blink 0.75s step-end infinite;
+}
+
+/* Interactive card border glowing track */
+.gradient-border-card {
+  position: relative;
+}
+
+.gradient-border-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1.5px;
+  background: linear-gradient(to bottom right, rgba(37, 99, 235, 0.4), rgba(56, 189, 248, 0.1), rgba(37, 99, 235, 0.1));
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  pointer-events: none;
+}
+
+.gradient-border-card:hover::before {
+  background: linear-gradient(to bottom right, #2563eb, #38bdf8, transparent);
+}
+
+/* PRINT MEDIA OVERRIDES - Highly professional resume layout printable card */
+@media print {
+  body {
+    background: #ffffff !important;
+    color: #111111 !important;
+    font-size: 11pt !important;
+  }
+  
+  /* Hide interactive layouts */
+  nav, footer, .no-print, button, .particles, .space-bg-grid, .glow-orb {
+    display: none !important;
+  }
+  
+  /* Un-set relative or dynamic widths */
+  .print-area {
+    width: 100% !important;
+    max-width: 100% !important;
+    position: absolute !important;
+    left: 0 !important;
+    top: 0 !important;
+    background: white !important;
+    color: black !important;
+    border: none !important;
+    box-shadow: none !important;
+    padding: 0 !important;
+    margin: 0 !important;
+  }
+  
+  .print-text-dark {
+    color: #111111 !important;
+  }
+  
+  .print-text-muted {
+    color: #4b5563 !important;
+  }
+  
+  .print-border {
+    border-bottom: 1.5px solid #111111 !important;
+  }
+}
